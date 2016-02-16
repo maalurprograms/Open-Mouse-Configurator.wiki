@@ -1,9 +1,36 @@
-### 1. xbindkeyconf Folder
-You need to have the xbindkeycfg folder. It contains the following Items:
-* omc_profiles: This file sends the key that you mapped on you’re mouse to the system.
-* send_key.py: This file contains your profiles.
+### 1. `xbindkeyconf` Folder
+You need to have the folder `.xbindkeyconf` in you’re home directory. If it not exists just create it.
+In this folder you have to put a file with no content called `omc_profiles`.
 
-Copy the folder to your user home and rename it from `xbindkeyconf` to `.xbindkeyconf`.
+Now copy this code in a file called `sendkey.py` also in the `.xbindkeyconf` folder:
+
+    from subprocess import Popen, PIPE
+    from time import sleep
+    import sys
+    
+    
+    def keypress(sequence):
+        p = Popen(['xte'], stdin=PIPE)
+        p.communicate(input=sequence)
+    
+    commands = list()
+    args = sys.argv[1].split("+")
+    i=0
+    
+    for arg in args:
+    try:
+        if(args[i+1]):
+            commands.insert(i, "keydown "+arg)
+            commands.insert(i+1, "keyup "+arg)
+
+    except:
+        commands.insert(i, "key "+arg)
+    i+=1
+
+    command = "\n".join(commands)+"\n"
+    
+    print(command)
+    keypress(command)
 
 ### 2. Install packages
 Use: `sudo apt-get install xbindkey xautomation`
