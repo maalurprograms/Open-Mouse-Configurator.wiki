@@ -1,4 +1,4 @@
-### That are the special keys names which you can use in the `xbindkeysrc` file.
+### Those are the special keys names which you can use in the `xbindkeysrc` file.
 
 * Home
 * Left
