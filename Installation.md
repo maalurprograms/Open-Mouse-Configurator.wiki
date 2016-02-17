@@ -29,7 +29,6 @@ Now copy this code in a file called `sendkey.py` also in the `.xbindkeyconf` fol
 
     command = "\n".join(commands)+"\n"
     
-    print(command)
     keypress(command)
 
 ### 2. Install packages
