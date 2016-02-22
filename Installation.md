@@ -31,6 +31,11 @@ Now copy this code in a file called `sendkey.py` also in the `.xbindkeyconf` fol
     
     keypress(command)
 
+Now copy this code in a file called `restart_services.sh` also in the `.xbindkeyconf` folder:
+
+    killall xbindkeys
+    xbindkeys
+
 ### 2. Install packages
 Use: `sudo apt-get install xbindkey xautomation`
 
